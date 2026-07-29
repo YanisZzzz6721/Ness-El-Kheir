@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { updateSiteContent } from "@/app/actions/admin";
 import { Save, Check } from "lucide-react";
+import { JOIN_CONTENT_DEFAULTS } from "@/content/join-content";
 
 interface Field { id: string; label: string; hint?: string; multiline?: boolean }
 
@@ -29,8 +30,18 @@ const SECTIONS: { title: string; emoji: string; fields: Field[] }[] = [
   {
     title: "Rejoindre", emoji: "🙋‍♀️",
     fields: [
-      { id: "rejoindre_texte",  label: "Texte section Rejoindre",  multiline: true },
+      { id: "rejoindre_label", label: "Petit label au-dessus du titre" },
+      { id: "rejoindre_titre", label: "Titre principal de la section" },
+      { id: "rejoindre_texte", label: "Texte sous le titre", multiline: true },
+      { id: "rejoindre_conditions_titre", label: "Titre au-dessus des conditions" },
+      { id: "rejoindre_condition_1", label: "Condition n°1" },
+      { id: "rejoindre_condition_2", label: "Condition n°2" },
+      { id: "rejoindre_condition_3", label: "Condition n°3" },
+      { id: "rejoindre_cta_texte", label: "Phrase avant le bouton", multiline: true },
+      { id: "rejoindre_bouton_texte", label: "Texte du bouton bénévole" },
       { id: "google_form_url",  label: "Lien formulaire bénévole", hint: "URL Google Form" },
+      { id: "rejoindre_questions_texte", label: "Phrase avant le lien Contact" },
+      { id: "rejoindre_contact_texte", label: "Texte du lien Contact" },
     ],
   },
   {
@@ -59,15 +70,48 @@ const SECTIONS: { title: string; emoji: string; fields: Field[] }[] = [
 ];
 
 export default function ContenuManager({ content: initial }: { content: Record<string, string> }) {
-  const [values, setValues] = useState(initial);
+  const [values, setValues] = useState<Record<string, string>>({
+    ...JOIN_CONTENT_DEFAULTS,
+    ...initial,
+  });
   const [saved, setSaved] = useState<Record<string, boolean>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState<string | null>(null);
 
+  /** Sauvegarde un champ éditable et affiche le résultat sous le champ concerné.
+   * Quoi : envoie la valeur à l'action serveur puis met à jour le retour visuel.
+   * Input : l'identifiant du champ à enregistrer.
+   * Output : une promesse résolue après la tentative d'enregistrement.
+   * Effets de bord : écrit dans Supabase via une action serveur et modifie l'état du formulaire.
+   */
   const handleSave = async (id: string) => {
     setLoading(id);
-    const res = await updateSiteContent(id, values[id] ?? "");
-    if (res.success) { setSaved(p => ({ ...p, [id]: true })); setTimeout(() => setSaved(p => ({ ...p, [id]: false })), 2000); }
-    setLoading(null);
+    setErrors((previous) => ({ ...previous, [id]: "" }));
+
+    try {
+      const result = await updateSiteContent(id, values[id] ?? "");
+      if (!result.success) {
+        setErrors((previous) => ({
+          ...previous,
+          [id]: result.error ?? "Impossible d’enregistrer ce champ.",
+        }));
+        return;
+      }
+
+      setSaved((previous) => ({ ...previous, [id]: true }));
+      setTimeout(
+        () => setSaved((previous) => ({ ...previous, [id]: false })),
+        2000,
+      );
+    } catch (error) {
+      console.error(`[ContenuManager] Échec de sauvegarde du champ ${id} :`, error);
+      setErrors((previous) => ({
+        ...previous,
+        [id]: "La sauvegarde a échoué. Vérifiez votre connexion puis réessayez.",
+      }));
+    } finally {
+      setLoading(null);
+    }
   };
 
   return (
@@ -103,9 +147,18 @@ export default function ContenuManager({ content: initial }: { content: Record<s
                   className={`flex-shrink-0 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[10px] text-sm font-semibold transition-all w-full sm:w-auto ${saved[field.id] ? "bg-green-100 text-green-600" : "bg-[#f0f3ee] text-[#839678] hover:bg-[#839678] hover:text-white"}`}
                 >
                   {saved[field.id] ? <Check size={15} /> : <Save size={15} />}
-                  {saved[field.id] ? "Sauvegardé !" : "Sauvegarder"}
+                  {loading === field.id
+                    ? "Enregistrement…"
+                    : saved[field.id]
+                      ? "Sauvegardé !"
+                      : "Sauvegarder"}
                 </button>
               </div>
+              {errors[field.id] && (
+                <p role="alert" className="text-xs font-medium text-red-600">
+                  {errors[field.id]}
+                </p>
+              )}
             </div>
           ))}
         </div>

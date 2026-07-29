@@ -192,11 +192,20 @@ export async function deleteFaq(id: string) {
 const ALLOWED_CONTENT_IDS = [
   "hero_titre", "hero_subtitle", "hero_description", "hero_tags",
   "apropos_texte", "stats_benevoles", "stats_maraudes", "stats_actions", "stats_partenariats",
-  "rejoindre_texte", "google_form_url",
+  "rejoindre_label", "rejoindre_titre", "rejoindre_texte", "rejoindre_conditions_titre",
+  "rejoindre_condition_1", "rejoindre_condition_2", "rejoindre_condition_3",
+  "rejoindre_cta_texte", "rejoindre_bouton_texte", "google_form_url",
+  "rejoindre_questions_texte", "rejoindre_contact_texte",
   "contact_titre", "contact_texte", "instagram_handle", "telephone", "email",
   "don_titre", "don_texte", "footer_description",
 ];
 
+/** Enregistre un texte éditable du site.
+ * Quoi : crée ou met à jour une valeur autorisée dans site_content.
+ * Input : l'identifiant whitelisté du texte et sa nouvelle valeur.
+ * Output : un résultat indiquant le succès ou l'erreur rencontrée.
+ * Effets de bord : vérifie la session, écrit dans Supabase et invalide la page publique.
+ */
 export async function updateSiteContent(id: string, valeur: string) {
   await requireAuth();
   // Whitelist des IDs autorisés (protection contre injection de clés arbitraires)
@@ -207,8 +216,10 @@ export async function updateSiteContent(id: string, valeur: string) {
   const supabase = await createAdminClient();
   const { error } = await supabase
     .from("site_content")
-    .update({ valeur: safeValeur, updated_at: new Date().toISOString() })
-    .eq("id", id);
+    .upsert(
+      { id, valeur: safeValeur, updated_at: new Date().toISOString() },
+      { onConflict: "id" },
+    );
   if (error) return { success: false, error: error.message };
   revalidatePath("/");
   return { success: true };

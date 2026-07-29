@@ -4,6 +4,10 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { sanitizeText } from "@/lib/sanitize";
+import {
+  getAnnouncementImagePath,
+  getValidAnnouncementImageUrl,
+} from "@/lib/announcement-images";
 
 /** Vérifie que l'utilisateur est bien authentifié */
 async function requireAuth() {
@@ -14,37 +18,124 @@ async function requireAuth() {
 }
 
 // ─── ANNONCES ───
-export async function createAnnonce(data: { titre: string; contenu: string }) {
+interface AnnonceInput {
+  titre: string;
+  contenu: string;
+  imageUrl?: string | null;
+}
+
+/** Valide l'URL optionnelle d'une image d'annonce.
+ * Quoi : n'autorise que les images stockées dans galerie/annonces sur le projet Supabase.
+ * Input : l'URL candidate, éventuellement vide.
+ * Output : l'URL validée ou null lorsqu'aucune image n'est fournie.
+ * Effets de bord : lit la variable d'environnement Supabase et peut lever une erreur explicite.
+ */
+function getSafeAnnouncementImageUrl(imageUrl?: string | null): string | null {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!supabaseUrl) throw new Error("Configuration Supabase manquante.");
+
+  const validUrl = getValidAnnouncementImageUrl(imageUrl, supabaseUrl);
+  if (imageUrl?.trim() && !validUrl) throw new Error("URL d’image non autorisée.");
+
+  return validUrl;
+}
+
+/** Crée une annonce publiée avec son image optionnelle.
+ * Quoi : valide et enregistre le titre, le contenu et l'URL d'image.
+ * Input : les champs du formulaire administrateur.
+ * Output : un résultat indiquant le succès ou l'erreur rencontrée.
+ * Effets de bord : vérifie la session, écrit dans Supabase et invalide la page publique.
+ */
+export async function createAnnonce(data: AnnonceInput) {
   await requireAuth();
   const titre   = sanitizeText(data.titre,   200);
   const contenu = sanitizeText(data.contenu, 5000);
   if (!titre || !contenu) return { success: false, error: "Titre et contenu obligatoires." };
 
-  const supabase = await createAdminClient();
-  const { error } = await supabase.from("annonces").insert({ titre, contenu, publie: true });
-  if (error) return { success: false, error: error.message };
-  revalidatePath("/");
-  return { success: true };
+  try {
+    const imageUrl = getSafeAnnouncementImageUrl(data.imageUrl);
+    const supabase = await createAdminClient();
+    const { error } = await supabase
+      .from("annonces")
+      .insert({ titre, contenu, image_url: imageUrl, publie: true });
+    if (error) return { success: false, error: error.message };
+    revalidatePath("/");
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : "Image invalide." };
+  }
 }
 
-export async function updateAnnonce(id: string, data: { titre: string; contenu: string }) {
+/** Modifie une annonce et remplace éventuellement son image.
+ * Quoi : met à jour les champs puis supprime l'ancienne image devenue inutile.
+ * Input : l'identifiant de l'annonce et les nouveaux champs.
+ * Output : un résultat indiquant le succès ou l'erreur rencontrée.
+ * Effets de bord : lit/écrit dans Supabase, supprime éventuellement un fichier et invalide la page.
+ */
+export async function updateAnnonce(id: string, data: AnnonceInput) {
   await requireAuth();
   const titre   = sanitizeText(data.titre,   200);
   const contenu = sanitizeText(data.contenu, 5000);
   if (!titre || !contenu) return { success: false, error: "Champs obligatoires." };
 
-  const supabase = await createAdminClient();
-  const { error } = await supabase.from("annonces").update({ titre, contenu }).eq("id", id);
-  if (error) return { success: false, error: error.message };
-  revalidatePath("/");
-  return { success: true };
+  try {
+    const imageUrl = getSafeAnnouncementImageUrl(data.imageUrl);
+    const supabase = await createAdminClient();
+    const { data: currentAnnonce, error: readError } = await supabase
+      .from("annonces")
+      .select("image_url")
+      .eq("id", id)
+      .single();
+    if (readError) return { success: false, error: readError.message };
+
+    const { error } = await supabase
+      .from("annonces")
+      .update({ titre, contenu, image_url: imageUrl })
+      .eq("id", id);
+    if (error) return { success: false, error: error.message };
+
+    if (currentAnnonce.image_url && currentAnnonce.image_url !== imageUrl) {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+      const oldPath = getAnnouncementImagePath(currentAnnonce.image_url, supabaseUrl);
+      if (oldPath) {
+        const { error: removeError } = await supabase.storage.from("galerie").remove([oldPath]);
+        if (removeError) console.error("[updateAnnonce] Ancienne image non supprimée :", removeError.message);
+      }
+    }
+
+    revalidatePath("/");
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : "Image invalide." };
+  }
 }
 
+/** Supprime une annonce et son image associée.
+ * Quoi : retire la ligne en base puis nettoie son fichier dans Supabase Storage.
+ * Input : l'identifiant de l'annonce.
+ * Output : un résultat indiquant le succès ou l'erreur rencontrée.
+ * Effets de bord : lit/écrit dans Supabase, supprime éventuellement un fichier et invalide la page.
+ */
 export async function deleteAnnonce(id: string) {
   await requireAuth();
   const supabase = await createAdminClient();
+  const { data: annonce, error: readError } = await supabase
+    .from("annonces")
+    .select("image_url")
+    .eq("id", id)
+    .single();
+  if (readError) return { success: false, error: readError.message };
+
   const { error } = await supabase.from("annonces").delete().eq("id", id);
   if (error) return { success: false, error: error.message };
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  const imagePath = getAnnouncementImagePath(annonce?.image_url, supabaseUrl);
+  if (imagePath) {
+    const { error: removeError } = await supabase.storage.from("galerie").remove([imagePath]);
+    if (removeError) console.error("[deleteAnnonce] Image non supprimée :", removeError.message);
+  }
+
   revalidatePath("/");
   return { success: true };
 }

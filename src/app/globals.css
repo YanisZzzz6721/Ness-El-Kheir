@@ -25,7 +25,7 @@
   --color-accent:         #f5e6d3;
   --color-accent-dark:    #e8c9a0;
 
-  /* Typography — variables injectées par next/font/google */
+  /* Typography — variables injectées par next/font/local */
   --font-body:    var(--font-poppins), sans-serif;
   --font-heading: var(--font-source-serif), serif;
 

@@ -11,6 +11,7 @@ const LINKS_NAV = [
   { label: "Annonces",  href: "#annonces"  },
   { label: "Contact",   href: "#contact"   },
   { label: "FAQ",       href: "#faq"       },
+  { label: "Avis",      href: "/avis"      },
 ];
 
 const LINKS_LEGAL = [

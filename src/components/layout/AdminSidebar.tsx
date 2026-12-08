@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { LayoutDashboard, ImageIcon, Megaphone, HelpCircle, FileText, MessageSquare, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, ImageIcon, Megaphone, HelpCircle, FileText, MessageSquare, MessageSquareHeart, LogOut, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
@@ -15,9 +15,10 @@ const NAV = [
   { href: "/admin/contenu",  icon: FileText,        label: "Textes"     },
   { href: "/admin/faq",      icon: HelpCircle,      label: "FAQ"        },
   { href: "/admin/messages", icon: MessageSquare,   label: "Messages"   },
+  { href: "/admin/avis",     icon: MessageSquareHeart, label: "Avis"    },
 ];
 
-export default function AdminSidebar() {
+export default function AdminSidebar({ avisEnAttente = 0 }: { avisEnAttente?: number }) {
   const pathname = usePathname();
   const router   = useRouter();
   const [open, setOpen] = useState(false);
@@ -32,7 +33,7 @@ export default function AdminSidebar() {
   const isActive = (href: string) =>
     href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
 
-  const NavLinks = () => (
+  const navLinks = (
     <>
       {NAV.map(({ href, icon: Icon, label }) => (
         <Link
@@ -48,6 +49,14 @@ export default function AdminSidebar() {
         >
           <Icon size={18} />
           {label}
+          {href === "/admin/avis" && avisEnAttente > 0 && (
+            <span
+              aria-label={`${avisEnAttente} avis en attente`}
+              className={cn("ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full", isActive(href) ? "bg-white text-[#839678]" : "bg-[#839678] text-white")}
+            >
+              {avisEnAttente}
+            </span>
+          )}
         </Link>
       ))}
     </>
@@ -69,7 +78,7 @@ export default function AdminSidebar() {
         </div>
         {/* Nav */}
         <nav className="flex-1 p-3 flex flex-col gap-1">
-          <NavLinks />
+          {navLinks}
         </nav>
         {/* Logout */}
         <div className="p-3 border-t border-[#e8e8e8]">
@@ -124,7 +133,7 @@ export default function AdminSidebar() {
             </div>
             {/* Nav drawer */}
             <nav className="flex-1 p-4 flex flex-col gap-1 overflow-y-auto">
-              <NavLinks />
+              {navLinks}
             </nav>
             {/* Logout drawer */}
             <div className="p-4 border-t border-[#e8e8e8]">

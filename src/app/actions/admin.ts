@@ -255,3 +255,27 @@ export async function deleteMessage(id: string) {
   if (error) return { success: false, error: error.message };
   return { success: true };
 }
+
+// ─── AVIS ───
+/** Change le statut de modération d'un avis (publier / masquer / remettre en attente). */
+export async function setAvisStatut(id: string, statut: "en_attente" | "publie" | "masque") {
+  await requireAuth();
+  if (!["en_attente", "publie", "masque"].includes(statut)) return { success: false, error: "Statut invalide." };
+  const supabase = await createAdminClient();
+  const { error } = await supabase.from("avis").update({ statut }).eq("id", id);
+  if (error) return { success: false, error: error.message };
+  revalidatePath("/");
+  revalidatePath("/avis");
+  return { success: true };
+}
+
+/** Supprime définitivement un avis. */
+export async function deleteAvis(id: string) {
+  await requireAuth();
+  const supabase = await createAdminClient();
+  const { error } = await supabase.from("avis").delete().eq("id", id);
+  if (error) return { success: false, error: error.message };
+  revalidatePath("/");
+  revalidatePath("/avis");
+  return { success: true };
+}

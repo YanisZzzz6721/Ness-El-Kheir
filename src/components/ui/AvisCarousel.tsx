@@ -165,7 +165,7 @@ export default function AvisCarousel({ avis }: { avis: Avis[] }) {
             type="button"
             onClick={() => scrollByCard(-1)}
             aria-label="Avis précédent"
-            className="hidden md:flex w-10 h-10 items-center justify-center rounded-full border-2 border-[#839678] text-[#839678] hover:bg-[#839678] hover:text-white transition-colors"
+            className="hidden md:flex w-10 h-10 items-center justify-center btn-round rounded-full border-2 border-[#839678] bg-white text-[#839678] hover:bg-[#839678] hover:text-white"
           >
             <ChevronLeft size={18} />
           </button>
@@ -174,7 +174,7 @@ export default function AvisCarousel({ avis }: { avis: Avis[] }) {
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? "Reprendre le défilement automatique" : "Mettre en pause le défilement automatique"}
-              className="w-10 h-10 flex items-center justify-center rounded-full text-[#4a4a4a] hover:bg-[#f0f3ee] transition-colors"
+              className="w-10 h-10 flex items-center justify-center btn-round rounded-full bg-white text-[#4a4a4a] hover:bg-[#f0f3ee]"
             >
               {userPaused ? <Play size={16} /> : <Pause size={16} />}
             </button>
@@ -183,7 +183,7 @@ export default function AvisCarousel({ avis }: { avis: Avis[] }) {
             type="button"
             onClick={() => scrollByCard(1)}
             aria-label="Avis suivant"
-            className="hidden md:flex w-10 h-10 items-center justify-center rounded-full border-2 border-[#839678] text-[#839678] hover:bg-[#839678] hover:text-white transition-colors"
+            className="hidden md:flex w-10 h-10 items-center justify-center btn-round rounded-full border-2 border-[#839678] bg-white text-[#839678] hover:bg-[#839678] hover:text-white"
           >
             <ChevronRight size={18} />
           </button>

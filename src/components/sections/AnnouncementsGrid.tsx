@@ -122,7 +122,7 @@ export default function AnnouncementsGrid({ annonces }: AnnouncementsGridProps) 
               ref={closeButtonRef}
               type="button"
               onClick={() => setSelectedAnnonce(null)}
-              className="absolute right-3 top-3 z-20 flex size-11 items-center justify-center rounded-full bg-white/95 text-[#1c1c1c] shadow-lg transition hover:scale-105 hover:bg-[#839678] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#839678]"
+              className="absolute right-3 top-3 z-20 btn-round flex size-11 items-center justify-center rounded-full bg-white/95 text-[#1c1c1c] hover:bg-[#839678] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#839678]"
               aria-label="Fermer l'annonce"
             >
               <X size={21} />
@@ -159,7 +159,7 @@ export default function AnnouncementsGrid({ annonces }: AnnouncementsGridProps) 
 
             <div className="flex min-h-0 flex-col overflow-y-auto p-6 sm:p-8 md:p-10">
               <div className="mb-5 flex flex-wrap items-center gap-3 pr-12">
-                <span className="rounded-full bg-[#f0f3ee] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#6b7d63]">
+                <span className="badge rounded-full bg-[#f0f3ee] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#6b7d63]">
                   Annonce
                 </span>
                 <span className="flex items-center gap-1.5 text-xs text-[#8a8a8a]">
@@ -203,7 +203,7 @@ export default function AnnouncementsGrid({ annonces }: AnnouncementsGridProps) 
               <div className="h-1.5 bg-[#839678]" />
               <div className="flex flex-1 flex-col gap-3 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#f0f3ee] px-2.5 py-1 text-xs font-semibold text-[#839678]">
+                  <span className="badge rounded-full bg-[#f0f3ee] px-2.5 py-1 text-xs font-semibold text-[#839678]">
                     Annonce
                   </span>
                   <span className="flex items-center gap-1 text-xs text-[#8a8a8a]">
@@ -222,7 +222,7 @@ export default function AnnouncementsGrid({ annonces }: AnnouncementsGridProps) 
                 <button
                   type="button"
                   onClick={(event) => openAnnonce(annonce, event.currentTarget)}
-                  className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#f0f3ee] px-4 py-2 text-sm font-semibold text-[#6b7d63] transition hover:bg-[#839678] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#839678]"
+                  className="btn-soft mt-2 min-h-11 w-fit px-4 py-2 text-sm"
                   aria-haspopup="dialog"
                 >
                   En savoir plus

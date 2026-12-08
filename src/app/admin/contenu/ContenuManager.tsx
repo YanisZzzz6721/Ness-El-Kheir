@@ -125,7 +125,7 @@ export default function ContenuManager({ content: initial }: { content: Record<s
   return (
     <div className="flex flex-col gap-6">
       {SECTIONS.map((section) => (
-        <div key={section.title} className="bg-white rounded-[16px] shadow-sm p-4 sm:p-6 flex flex-col gap-5">
+        <div key={section.title} className="bubble bg-white rounded-[16px] p-4 sm:p-6 flex flex-col gap-5">
           <h2 className="font-semibold text-[#1c1c1c] text-base flex items-center gap-2">
             <span>{section.emoji}</span> {section.title}
           </h2>

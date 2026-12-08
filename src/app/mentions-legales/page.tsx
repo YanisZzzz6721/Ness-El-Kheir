@@ -17,7 +17,7 @@ export default async function MentionsLegalesPage() {
     <div className="bg-[#F6F6F6]">
       <div className="bg-[#839678] text-white py-14 px-4 text-center">
         <div className="max-w-xl mx-auto flex flex-col items-center gap-3">
-          <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center">
+          <div className="icon-bubble-glass w-12 h-12 rounded-full bg-white/15 flex items-center justify-center">
             <FileText size={22} className="text-white" />
           </div>
           <h1 className="text-white font-[family-name:var(--font-source-serif)] font-light text-3xl md:text-4xl">

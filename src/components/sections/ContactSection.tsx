@@ -35,7 +35,7 @@ export default function ContactSection({ content }: Props) {
 
           <div className="flex flex-col gap-6 text-white">
             <div>
-              <span className="inline-block text-xs font-semibold tracking-widest uppercase bg-white/15 text-white px-3 py-1.5 rounded-full mb-4">Contact</span>
+              <span className="badge-glass inline-block text-xs font-semibold tracking-widest uppercase bg-white/15 text-white px-3 py-1.5 rounded-full mb-4">Contact</span>
               <h2 className="text-white font-[family-name:var(--font-source-serif)] font-light">
                 {content.contact_titre ?? "Vous avez un besoin particulier ?"}
               </h2>
@@ -45,7 +45,7 @@ export default function ContactSection({ content }: Props) {
             </p>
             <div className="flex flex-col gap-3 mt-2">
               <a href={`https://instagram.com/${(content.instagram_handle ?? "@nasselkheir").replace("@","")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
-                <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0"><Instagram size={16} /></div>
+                <div className="icon-bubble-glass w-9 h-9 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0"><Instagram size={16} /></div>
                 <span className="text-sm font-medium">{content.instagram_handle ?? "@nasselkheir"}</span>
               </a>
               <a
@@ -54,13 +54,13 @@ export default function ContactSection({ content }: Props) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-white/80 hover:text-white transition-colors"
               >
-                <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0"><MessageCircle size={16} /></div>
+                <div className="icon-bubble-glass w-9 h-9 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0"><MessageCircle size={16} /></div>
                 <span className="text-sm font-medium">Nous contacter sur WhatsApp</span>
               </a>
             </div>
           </div>
 
-          <div className="bg-white rounded-[16px] shadow-xl p-7 md:p-8">
+          <div className="bubble bg-white rounded-[16px] shadow-xl p-7 md:p-8">
             {status === "success" ? (
               <div className="flex flex-col items-center gap-4 py-8 text-center">
                 <CheckCircle2 size={48} className="text-[#839678]" />

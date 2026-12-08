@@ -22,7 +22,7 @@ export default async function AvisPage() {
         <div className="absolute top-[-60px] left-[-60px] w-64 h-64 rounded-full bg-white/5 pointer-events-none" />
         <div className="absolute bottom-[-40px] right-[-40px] w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
         <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center">
+          <div className="icon-bubble-glass w-14 h-14 rounded-full bg-white/15 flex items-center justify-center">
             <MessageSquareHeart size={26} />
           </div>
           <h1 className="text-white font-[family-name:var(--font-source-serif)] font-light">Vos avis</h1>
@@ -48,7 +48,7 @@ export default async function AvisPage() {
           </ul>
         )}
 
-        <section id="laisser-un-avis" className="max-w-2xl w-full mx-auto bg-white rounded-[16px] shadow-xl p-7 md:p-8 scroll-mt-24">
+        <section id="laisser-un-avis" className="max-w-2xl w-full mx-auto bubble bg-white rounded-[16px] shadow-xl p-7 md:p-8 scroll-mt-24">
           <h2 className="text-[#1c1c1c] font-[family-name:var(--font-source-serif)] font-light mb-6">Laisser un avis</h2>
           <AvisForm />
         </section>

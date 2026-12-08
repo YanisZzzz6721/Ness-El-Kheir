@@ -165,7 +165,7 @@ export default async function AdminDashboard() {
         <div className="flex gap-3 flex-wrap">
           <Link
             href="/admin/contenu"
-            className="text-xs font-semibold text-[#839678] bg-[#f0f3ee] hover:bg-[#839678] hover:text-white px-3 py-1.5 rounded-full transition-all"
+            className="btn-soft text-xs px-3 py-1.5"
           >
             Textes →
           </Link>

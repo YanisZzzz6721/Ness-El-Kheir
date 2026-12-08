@@ -75,7 +75,7 @@ export default function GalerieManager({ photos: initial }: { photos: GaleriePho
 
       {/* Prévisualisation avant upload */}
       {previews.length > 0 && (
-        <div className="bg-white rounded-[16px] shadow-sm p-5 flex flex-col gap-4">
+        <div className="bubble bg-white rounded-[16px] p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <p className="font-semibold text-[#1c1c1c]">{previews.length} photo(s) sélectionnée(s)</p>
             <button onClick={() => setPreviews([])} className="text-[#8a8a8a] hover:text-red-400"><X size={18} /></button>

@@ -40,7 +40,7 @@ export default function JoinSection({ content }: Props) {
           </ScrollReveal>
 
           <ScrollReveal delay={2} direction="scale">
-            <div className="bg-white rounded-[16px] shadow-md p-8 md:p-10 flex flex-col gap-8">
+            <div className="bubble bg-white rounded-[16px] p-8 md:p-10 flex flex-col gap-8">
               <div>
                 <h3 className="text-[#1c1c1c] text-xl mb-5 font-[family-name:var(--font-source-serif)]">
                   {content.rejoindre_conditions_titre

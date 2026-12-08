@@ -11,8 +11,8 @@ export default function Card({ children, className, hover = true }: CardProps) {
   return (
     <div
       className={cn(
-        "bg-white rounded-[10px] shadow-md overflow-hidden",
-        hover && "transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
+        "bubble bg-white rounded-[10px] overflow-hidden",
+        hover && "bubble-hover",
         className
       )}
     >

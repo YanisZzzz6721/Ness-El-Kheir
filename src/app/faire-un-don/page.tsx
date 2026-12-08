@@ -37,7 +37,7 @@ export default async function FaireUnDonPage() {
         <div className="absolute top-[-60px] left-[-60px] w-64 h-64 rounded-full bg-white/5 pointer-events-none" />
         <div className="absolute bottom-[-40px] right-[-40px] w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
         <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center">
+          <div className="icon-bubble-glass w-14 h-14 rounded-full bg-white/15 flex items-center justify-center">
             <Heart size={26} className="text-white fill-white" />
           </div>
           <h1 className="text-white font-[family-name:var(--font-source-serif)] font-light text-4xl md:text-5xl">
@@ -79,7 +79,7 @@ export default async function FaireUnDonPage() {
 
             <div className="flex flex-col gap-3">
               {IMPACTS.map((item) => (
-                <div key={item.amount} className="flex items-center gap-4 bg-white rounded-[10px] p-5 shadow-sm">
+                <div key={item.amount} className="bubble bubble-hover flex items-center gap-4 bg-white rounded-[10px] p-5">
                   <span className="text-2xl flex-shrink-0">{item.emoji}</span>
                   <p className="text-sm text-[#4a4a4a]">
                     <span className="font-semibold text-[#839678]">{item.amount}</span>
@@ -89,7 +89,7 @@ export default async function FaireUnDonPage() {
               ))}
             </div>
 
-            <div className="bg-white rounded-[10px] p-6 shadow-sm flex flex-col gap-4">
+            <div className="bubble bg-white rounded-[10px] p-6 flex flex-col gap-4">
               {REASSURANCES.map((r, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm text-[#4a4a4a]">
                   <span className="text-[#839678] flex-shrink-0">{r.icon}</span>
@@ -101,7 +101,7 @@ export default async function FaireUnDonPage() {
           </div>
 
           {/* ── Droite : CTA ── */}
-          <div className="bg-white rounded-2xl shadow-md p-8 flex flex-col gap-7 lg:sticky lg:top-28">
+          <div className="bubble bg-white rounded-2xl p-8 flex flex-col gap-7 lg:sticky lg:top-28">
 
             <div className="text-center flex flex-col gap-1">
               <h3 className="font-[family-name:var(--font-source-serif)] text-xl text-[#1c1c1c] font-light">
@@ -119,7 +119,7 @@ export default async function FaireUnDonPage() {
                       href={paypalLink}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="flex items-center justify-center py-3 rounded-[10px] border-2 border-[#e8e8e8] text-[#4a4a4a] font-semibold text-sm hover:border-[#839678] hover:text-[#839678] hover:bg-[#f0f3ee] transition-all duration-200"
+                      className="btn-soft justify-center py-3 rounded-[10px] border-2 border-[#e8e8e8] text-[#4a4a4a] text-sm hover:border-[#839678]"
                     >
                       {m}
                     </a>

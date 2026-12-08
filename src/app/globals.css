@@ -40,6 +40,35 @@
   --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md:   0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
   --shadow-lg:   0 10px 30px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.05);
+
+  /* Relief (boutons & bulles) */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-bubble:
+    0 1px 2px rgba(28,28,28,0.05),
+    0 4px 10px rgba(28,28,28,0.05),
+    0 12px 28px -6px rgba(107,125,99,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.9),
+  0 0 0 1px rgba(232,232,232,0.7);
+  --shadow-bubble-hover:
+    0 2px 4px rgba(28,28,28,0.06),
+    0 10px 20px rgba(28,28,28,0.07),
+    0 24px 44px -10px rgba(107,125,99,0.34),
+    inset 0 1px 0 rgba(255,255,255,1),
+  0 0 0 1px rgba(163,179,150,0.55);
+  --shadow-btn:
+    0 1px 2px rgba(60,75,55,0.30),
+    0 6px 14px -2px rgba(107,125,99,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    inset 0 -2px 0 rgba(0,0,0,0.08);
+  --shadow-btn-hover:
+    0 2px 4px rgba(60,75,55,0.30),
+    0 12px 24px -4px rgba(107,125,99,0.60),
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    inset 0 -2px 0 rgba(0,0,0,0.08);
+  --shadow-btn-pressed:
+    0 1px 2px rgba(60,75,55,0.30),
+    inset 0 2px 4px rgba(0,0,0,0.18);
 }
 
 /* ─────────────────────────────────────────
@@ -163,66 +192,271 @@ a {
    REUSABLE UTILITY CLASSES
 ───────────────────────────────────────── */
 
-/* Buttons */
-.btn-primary {
+/* Buttons ─ relief, dégradé de marque, reflet au survol */
+.btn-primary,
+.btn-outline,
+.btn-light,
+.btn-glass,
+.btn-soft,
+.btn-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.9rem;
-  padding: 0.75rem 1.75rem;
   border-radius: var(--radius-full);
-  border: 2px solid var(--color-primary);
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s var(--ease-out-soft),
+    box-shadow 0.25s var(--ease-out-soft),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+/* Reflet (sheen) : transform uniquement */
+.btn-primary::after,
+.btn-outline::after,
+.btn-light::after,
+.btn-glass::after,
+.btn-soft::after,
+.btn-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.7s var(--ease-out-soft);
+}
+.btn-primary:hover::after,
+.btn-outline:hover::after,
+.btn-light:hover::after,
+.btn-glass:hover::after,
+.btn-soft:hover::after,
+.btn-pill:hover::after {
+  transform: translateX(130%);
+}
+.btn-primary:hover,
+.btn-outline:hover,
+.btn-light:hover,
+.btn-glass:hover,
+.btn-soft:hover,
+.btn-pill:hover {
+  transform: translateY(-2px);
+}
+.btn-primary:active,
+.btn-outline:active,
+.btn-light:active,
+.btn-glass:active,
+.btn-soft:active,
+.btn-pill:active {
+  transform: translateY(1px) scale(0.98);
+  transition-duration: 0.08s;
+}
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.btn-light:focus-visible,
+.btn-glass:focus-visible,
+.btn-soft:focus-visible,
+.btn-pill:focus-visible,
+.btn-round:focus-visible {
+  outline: 3px solid rgba(131,150,120,0.55);
+  outline-offset: 3px;
+}
+.btn-primary:disabled,
+.btn-outline:disabled,
+.btn-soft:disabled {
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn-primary:disabled::after,
+.btn-outline:disabled::after,
+.btn-soft:disabled::after {
+  display: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  background-image: linear-gradient(180deg, var(--color-primary-light) -40%, var(--color-primary) 45%, var(--color-primary-dark) 160%);
+  color: var(--color-text-on-primary);
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--color-primary-dark);
+  box-shadow: var(--shadow-btn);
 }
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
+  background-image: linear-gradient(180deg, var(--color-primary-light) -20%, var(--color-primary) 55%, var(--color-primary-dark) 170%);
   border-color: var(--color-primary-dark);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-btn-hover);
 }
 .btn-primary:active {
-  transform: translateY(0);
+  box-shadow: var(--shadow-btn-pressed);
 }
 
 .btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: transparent;
-  color: var(--color-primary);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
+  background-color: var(--color-background);
+  background-image: linear-gradient(180deg, #ffffff, var(--color-primary-bg));
+  color: var(--color-primary-dark);
   padding: 0.75rem 1.75rem;
-  border-radius: var(--radius-full);
   border: 2px solid var(--color-primary);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(60,75,55,0.12), 0 4px 10px -2px rgba(107,125,99,0.25), inset 0 1px 0 #fff;
 }
 .btn-outline:hover {
-  background-color: var(--color-primary);
+  background-image: linear-gradient(180deg, var(--color-primary-light) -40%, var(--color-primary) 45%, var(--color-primary-dark) 160%);
   color: var(--color-text-on-primary);
-  transform: translateY(-1px);
+  box-shadow: var(--shadow-btn-hover);
+}
+.btn-outline:active {
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+/* Bouton clair (sur fond de marque) */
+.btn-light {
+  background-image: linear-gradient(180deg, #ffffff, #f0f3ee);
+  color: var(--color-primary);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px -4px rgba(0,0,0,0.25), inset 0 1px 0 #fff;
+}
+.btn-light:hover {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.14), 0 14px 28px -6px rgba(0,0,0,0.35), inset 0 1px 0 #fff;
+}
+.btn-light:active {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* Bouton verre (contour clair sur fond de marque / sombre) */
+.btn-glass {
+  background-color: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.5);
+  box-shadow: 0 6px 16px -4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.25);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.btn-glass:hover {
+  background-color: rgba(255,255,255,0.18);
+  border-color: #fff;
+  box-shadow: 0 12px 26px -6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.btn-glass:active {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Bouton doux (action secondaire / admin) : fond clair, se remplit au survol */
+.btn-soft {
+  background-color: var(--color-primary-bg);
+  background-image: linear-gradient(180deg, #ffffff 0%, var(--color-primary-bg) 100%);
+  color: var(--color-primary-dark);
+  box-shadow: 0 1px 2px rgba(60,75,55,0.10), 0 3px 8px -2px rgba(107,125,99,0.28), inset 0 1px 0 #fff;
+}
+.btn-soft:hover {
+  background-image: linear-gradient(180deg, var(--color-primary-light) -40%, var(--color-primary) 45%, var(--color-primary-dark) 160%);
+  color: #fff;
+  box-shadow: var(--shadow-btn-hover);
+}
+.btn-soft:active {
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+/* Pastille cliquable (montants, filtres) */
+.btn-pill {
+  background-color: transparent;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 4px 10px -3px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.btn-pill:hover {
+  box-shadow: var(--shadow-btn-hover);
+}
+
+/* Bouton rond (flèches carrousel, fermeture) */
+.btn-round {
+  box-shadow: 0 1px 2px rgba(60,75,55,0.12), 0 4px 10px -2px rgba(107,125,99,0.28), inset 0 1px 0 rgba(255,255,255,0.9);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.25s var(--ease-out-soft), background-color 0.25s ease, color 0.25s ease;
+}
+.btn-round:hover {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 2px 4px rgba(60,75,55,0.2), 0 10px 20px -4px rgba(107,125,99,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn-round:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
+}
+
+/* Bulles : cartes avec relief */
+.bubble {
+  box-shadow: var(--shadow-bubble);
+  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft), border-color 0.3s ease;
+}
+.bubble-hover:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-bubble-hover);
+}
+.bubble-hover:active {
+  transform: translateY(-1px) scale(1.005);
+}
+
+/* Pastille d'icône : dégradé doux + rebond au survol du parent .group / .bubble-hover */
+.icon-bubble {
+  background-image: linear-gradient(145deg, #ffffff 0%, var(--color-primary-bg) 55%, #dfe7da 100%);
+  box-shadow: 0 1px 2px rgba(60,75,55,0.12), 0 4px 10px -2px rgba(107,125,99,0.35), inset 0 1px 0 #fff;
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.3s ease;
+}
+.bubble-hover:hover .icon-bubble,
+.group:hover .icon-bubble,
+.icon-bubble:hover {
+  transform: translateY(-2px) rotate(-6deg) scale(1.1);
+  box-shadow: 0 2px 4px rgba(60,75,55,0.18), 0 10px 18px -4px rgba(107,125,99,0.5), inset 0 1px 0 #fff;
+}
+/* Variante sur fond de marque (translucide) */
+.icon-bubble-glass {
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));
+  box-shadow: 0 6px 14px -4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.35);
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.3s ease;
+}
+.icon-bubble-glass:hover,
+.group:hover .icon-bubble-glass {
+  transform: translateY(-2px) rotate(-6deg) scale(1.1);
+}
+
+/* Badge / étiquette avec léger relief */
+.badge {
+  background-image: linear-gradient(180deg, #ffffff -20%, var(--color-primary-bg) 100%);
+  border: 1px solid rgba(163,179,150,0.35);
+  box-shadow: 0 1px 2px rgba(60,75,55,0.10), 0 3px 8px -3px rgba(107,125,99,0.3), inset 0 1px 0 #fff;
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+}
+.badge:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 2px 4px rgba(60,75,55,0.14), 0 6px 12px -3px rgba(107,125,99,0.4), inset 0 1px 0 #fff;
+}
+/* Badge sur fond de marque */
+.badge-glass {
+  box-shadow: 0 4px 10px -3px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.3);
+  transition: transform 0.25s var(--ease-spring), background-color 0.25s ease;
+}
+.badge-glass:hover {
+  transform: translateY(-1px) scale(1.05);
+  background-color: rgba(255,255,255,0.25);
 }
 
 /* Cards */
 .card {
   background: var(--color-background);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(232,232,232,0.8);
+  box-shadow: var(--shadow-bubble);
   overflow: hidden;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft), border-color 0.3s ease;
 }
 .card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-3px);
+  box-shadow: var(--shadow-bubble-hover);
+  transform: translateY(-4px) scale(1.02);
 }
 
 /* Section spacing */
@@ -252,6 +486,9 @@ a {
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-full);
   margin-bottom: 0.75rem;
+  background-image: linear-gradient(180deg, #ffffff -20%, var(--color-primary-bg) 100%);
+  border: 1px solid rgba(163,179,150,0.35);
+  box-shadow: 0 1px 2px rgba(60,75,55,0.10), 0 3px 8px -3px rgba(107,125,99,0.3), inset 0 1px 0 #fff;
 }
 
 /* Stat card */
@@ -263,8 +500,14 @@ a {
   background: var(--color-background);
   border-radius: var(--radius-md);
   padding: 2rem 1.5rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-bubble);
+  border: 1px solid rgba(232,232,232,0.8);
   gap: 0.5rem;
+  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+}
+.stat-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-bubble-hover);
 }
 .stat-card .stat-number {
   font-family: var(--font-heading);
@@ -360,4 +603,27 @@ a {
   font-weight: 600;
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-full);
+  background-image: linear-gradient(180deg, #ffffff -20%, var(--color-primary-bg) 100%);
+  border: 1px solid rgba(163,179,150,0.35);
+  box-shadow: 0 1px 2px rgba(60,75,55,0.10), 0 3px 8px -3px rgba(107,125,99,0.3), inset 0 1px 0 #fff;
+}
+
+/* Accessibilité : pas de mouvement si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-outline, .btn-light, .btn-glass, .btn-soft, .btn-pill, .btn-round,
+  .bubble, .card, .stat-card, .icon-bubble, .icon-bubble-glass, .badge, .badge-glass {
+    transition-duration: 0.01ms !important;
+  }
+  .btn-primary:hover, .btn-outline:hover, .btn-light:hover, .btn-glass:hover, .btn-soft:hover,
+  .btn-pill:hover, .btn-round:hover, .btn-primary:active, .btn-outline:active, .btn-light:active,
+  .btn-glass:active, .btn-soft:active, .btn-pill:active, .btn-round:active,
+  .bubble-hover:hover, .bubble-hover:active, .card:hover, .stat-card:hover,
+  .icon-bubble:hover, .bubble-hover:hover .icon-bubble, .group:hover .icon-bubble,
+  .icon-bubble-glass:hover, .group:hover .icon-bubble-glass, .badge:hover, .badge-glass:hover {
+    transform: none !important;
+  }
+  .btn-primary::after, .btn-outline::after, .btn-light::after, .btn-glass::after,
+  .btn-soft::after, .btn-pill::after {
+    display: none;
+  }
 }

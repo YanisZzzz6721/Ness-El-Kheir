@@ -45,8 +45,8 @@ export default function AboutSection({ content }: Props) {
               { emoji: "🤝", title: "Engagement",    text: "Chaque bénévole s'investit avec cœur dans chaque action." },
               { emoji: "🌱", title: "Bienveillance", text: "Un environnement doux, féminin et sans jugement." },
             ].map((v) => (
-              <div key={v.title} className="flex flex-col items-center gap-2">
-                <span className="text-3xl">{v.emoji}</span>
+              <div key={v.title} className="bubble bubble-hover bg-white/70 rounded-[16px] p-5 flex flex-col items-center gap-2">
+                <span className="icon-bubble w-14 h-14 rounded-full flex items-center justify-center text-3xl">{v.emoji}</span>
                 <h4 className="font-semibold text-[#1c1c1c] text-base">{v.title}</h4>
                 <p className="text-sm text-[#4a4a4a] leading-relaxed">{v.text}</p>
               </div>

@@ -45,7 +45,7 @@ export default function MessagesManager({ messages: initial }: { messages: Messa
       ) : (
         <div className="flex flex-col gap-3">
           {messages.map((m) => (
-            <div key={m.id} className={cn("bg-white rounded-[10px] shadow-sm p-5 flex flex-col gap-3 border-l-4", m.lu ? "border-[#e8e8e8]" : "border-[#839678]")}>
+            <div key={m.id} className={cn("bubble bg-white rounded-[10px] p-5 flex flex-col gap-3 border-l-4", m.lu ? "border-[#e8e8e8]" : "border-[#839678]")}>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export default function MessagesManager({ messages: initial }: { messages: Messa
               <p className="text-sm text-[#4a4a4a] leading-relaxed bg-[#F6F6F6] rounded-[10px] p-3">{m.message}</p>
               <div className="flex gap-2">
                 {!m.lu && (
-                  <button onClick={() => handleLu(m.id)} className="flex items-center gap-1.5 text-xs font-semibold text-[#839678] bg-[#f0f3ee] hover:bg-[#839678] hover:text-white px-3 py-1.5 rounded-full transition-all">
+                  <button onClick={() => handleLu(m.id)} className="btn-soft flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all">
                     <CheckCheck size={13} /> Marquer comme lu
                   </button>
                 )}

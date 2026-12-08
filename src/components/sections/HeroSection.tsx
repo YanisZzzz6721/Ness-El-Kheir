@@ -16,7 +16,7 @@ export default function HeroSection({ content }: Props) {
         <div className="flex flex-col gap-7">
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <span key={tag} className="inline-block text-xs font-semibold px-3 py-1.5 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">
+              <span key={tag} className="badge-glass inline-block text-xs font-semibold px-3 py-1.5 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">
                 {tag.trim()}
               </span>
             ))}
@@ -36,11 +36,11 @@ export default function HeroSection({ content }: Props) {
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <Link href="/faire-un-don" className="inline-flex items-center gap-2 bg-white text-[#839678] font-semibold text-sm px-7 py-3.5 rounded-full hover:bg-white/90 transition-all duration-200 hover:-translate-y-px hover:shadow-lg">
+            <Link href="/faire-un-don" className="btn-light text-sm px-7 py-3.5">
               <Heart size={15} className="fill-[#839678] text-[#839678]" />
               Je fais un don
             </Link>
-            <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white font-semibold text-sm px-7 py-3.5 rounded-full border-2 border-white/50 hover:border-white hover:bg-white/10 transition-all duration-200 hover:-translate-y-px">
+            <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="btn-glass text-sm px-7 py-3.5">
               Je deviens bénévole 🙋‍♀️
             </a>
           </div>
@@ -57,10 +57,10 @@ export default function HeroSection({ content }: Props) {
                 </p>
               </div>
             </div>
-            <div className="absolute -top-4 left-8 bg-white rounded-[10px] shadow-lg px-4 py-2.5 text-sm font-semibold text-[#839678]">
+            <div className="absolute -top-4 left-8 bubble bubble-hover bg-white rounded-[10px] px-4 py-2.5 text-sm font-semibold text-[#839678]">
               {content.stats_benevoles ?? "+80"} bénévoles 💚
             </div>
-            <div className="absolute -bottom-4 right-8 bg-white rounded-[10px] shadow-lg px-4 py-2.5 text-sm font-semibold text-[#839678]">
+            <div className="absolute -bottom-4 right-8 bubble bubble-hover bg-white rounded-[10px] px-4 py-2.5 text-sm font-semibold text-[#839678]">
               {content.stats_maraudes ?? "12"} maraudes ✓
             </div>
           </div>

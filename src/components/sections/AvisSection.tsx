@@ -1,6 +1,6 @@
 import IconDot from "@/components/ui/IconDot";
 import Link from "next/link";
-import { MessageSquarePlus, ArrowRight } from "lucide-react";
+import { MessageSquarePlus } from "lucide-react";
 import { getAvisPublies } from "@/lib/supabase/queries";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -27,9 +27,14 @@ export default async function AvisSection() {
               <IconDot icon={MessageSquarePlus} />
               Laisser un avis
             </Link>
-            <Link href="/avis" className="btn-soft btn-icon-pill text-xs">
-              <IconDot icon={ArrowRight} size={13} />
+            <Link
+              href="/avis"
+              className="group inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4"
+            >
               Lire les avis
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
             </Link>
           </div>
         </ScrollReveal>

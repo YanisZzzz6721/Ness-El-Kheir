@@ -38,12 +38,12 @@ export default function HeroSection({ content }: Props) {
 
           <div className="flex flex-wrap gap-3">
             <Link href="/faire-un-don" className="btn-light btn-icon-pill btn-icon-pill--heart text-sm px-7 py-3.5">
-              Je fais un don
               <IconDot icon={Heart} />
+              Je fais un don
             </Link>
             <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="btn-glass btn-icon-pill text-sm px-7 py-3.5">
-              Je deviens bénévole 🙋‍♀️
               <IconDot icon={Users} />
+              Je deviens bénévole 🙋‍♀️
             </a>
           </div>
         </div>

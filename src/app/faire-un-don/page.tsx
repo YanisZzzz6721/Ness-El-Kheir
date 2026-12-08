@@ -139,8 +139,8 @@ export default async function FaireUnDonPage() {
                   rel="noopener noreferrer nofollow"
                   className="btn-primary btn-icon-pill btn-icon-pill--heart w-full justify-center py-4 text-base"
                 >
-                  Je fais un don libre 🙏
                   <IconDot icon={Heart} size={16} />
+                  Je fais un don libre 🙏
                 </a>
               </>
             ) : (

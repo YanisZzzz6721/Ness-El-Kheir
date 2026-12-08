@@ -94,8 +94,8 @@ export default function AvisForm() {
       )}
 
       <button type="submit" disabled={status === "loading"} className="btn-primary btn-icon-pill self-start disabled:opacity-60">
-        {status === "loading" ? "Envoi…" : "Envoyer mon avis"}
         <IconDot icon={Send} />
+        {status === "loading" ? "Envoi…" : "Envoyer mon avis"}
       </button>
       <p className="text-xs text-[#8a8a8a]">Votre avis sera relu avant publication. Seuls votre prénom et l’initiale de votre nom seront affichés.</p>
     </form>

@@ -85,8 +85,8 @@ export default function ContactSection({ content }: Props) {
                 </div>
                 {status === "error" && <p className="text-red-500 text-sm">{errorMsg}</p>}
                 <button type="submit" disabled={status === "loading"} className="btn-primary btn-icon-pill w-full justify-center mt-1 disabled:opacity-60">
-                  {status === "loading" ? "Envoi en cours…" : "Envoyer le message"}
                   {status === "loading" ? <span className="btn-icon-dot" aria-hidden="true"><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /></span> : <IconDot icon={Send} />}
+                  {status === "loading" ? "Envoi en cours…" : "Envoyer le message"}
                 </button>
               </form>
             )}

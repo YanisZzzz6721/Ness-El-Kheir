@@ -61,9 +61,9 @@ export default function JoinSection({ content }: Props) {
                   {content.rejoindre_cta_texte ?? JOIN_CONTENT_DEFAULTS.rejoindre_cta_texte}
                 </p>
                 <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="btn-primary btn-icon-pill flex-shrink-0">
+                  <IconDot icon={Users} />
                   {content.rejoindre_bouton_texte
                     ?? JOIN_CONTENT_DEFAULTS.rejoindre_bouton_texte}
-                  <IconDot icon={Users} />
                 </a>
               </div>
             </div>

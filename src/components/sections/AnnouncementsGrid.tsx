@@ -226,8 +226,8 @@ export default function AnnouncementsGrid({ annonces }: AnnouncementsGridProps) 
                   className="btn-soft btn-icon-pill mt-2 min-h-11 w-fit px-4 py-2 text-sm"
                   aria-haspopup="dialog"
                 >
-                  En savoir plus
                   <IconDot icon={ArrowRight} />
+                  En savoir plus
                 </button>
               </div>
             </Card>

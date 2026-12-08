@@ -24,12 +24,12 @@ export default async function AvisSection() {
         <ScrollReveal delay={2}>
           <div className="flex flex-col items-center gap-3">
             <Link href="/avis#laisser-un-avis" className="btn-outline btn-icon-pill text-sm">
-              Laisser un avis
               <IconDot icon={MessageSquarePlus} />
+              Laisser un avis
             </Link>
             <Link href="/avis" className="btn-soft btn-icon-pill text-xs">
-              Lire les avis
               <IconDot icon={ArrowRight} size={13} />
+              Lire les avis
             </Link>
           </div>
         </ScrollReveal>

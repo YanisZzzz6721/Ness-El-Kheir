@@ -1,5 +1,6 @@
 "use client";
 
+import IconDot from "@/components/ui/IconDot";
 import { useState } from "react";
 import { Send, CheckCircle2, Instagram, MessageCircle } from "lucide-react";
 import { submitContact } from "@/app/actions/contact";
@@ -83,9 +84,9 @@ export default function ContactSection({ content }: Props) {
                   <textarea name="message" value={form.message} onChange={handleChange} required rows={4} placeholder="Décrivez votre demande…" className="form-input resize-none" />
                 </div>
                 {status === "error" && <p className="text-red-500 text-sm">{errorMsg}</p>}
-                <button type="submit" disabled={status === "loading"} className="btn-primary w-full justify-center mt-1 disabled:opacity-60">
-                  {status === "loading" ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Send size={15} />}
+                <button type="submit" disabled={status === "loading"} className="btn-primary btn-icon-pill w-full justify-center mt-1 disabled:opacity-60">
                   {status === "loading" ? "Envoi en cours…" : "Envoyer le message"}
+                  {status === "loading" ? <span className="btn-icon-dot" aria-hidden="true"><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /></span> : <IconDot icon={Send} />}
                 </button>
               </form>
             )}

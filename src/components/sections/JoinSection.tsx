@@ -1,6 +1,7 @@
+import IconDot from "@/components/ui/IconDot";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Users } from "lucide-react";
 import { JOIN_CONTENT_DEFAULTS } from "@/content/join-content";
 
 interface Props { content: Record<string, string> }
@@ -59,9 +60,10 @@ export default function JoinSection({ content }: Props) {
                 <p className="text-sm text-[#8a8a8a]">
                   {content.rejoindre_cta_texte ?? JOIN_CONTENT_DEFAULTS.rejoindre_cta_texte}
                 </p>
-                <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="btn-primary flex-shrink-0">
+                <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="btn-primary btn-icon-pill flex-shrink-0">
                   {content.rejoindre_bouton_texte
                     ?? JOIN_CONTENT_DEFAULTS.rejoindre_bouton_texte}
+                  <IconDot icon={Users} />
                 </a>
               </div>
             </div>

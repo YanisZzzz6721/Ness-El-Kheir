@@ -1,5 +1,6 @@
 "use client";
 
+import IconDot from "@/components/ui/IconDot";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -222,11 +223,11 @@ export default function AnnouncementsGrid({ annonces }: AnnouncementsGridProps) 
                 <button
                   type="button"
                   onClick={(event) => openAnnonce(annonce, event.currentTarget)}
-                  className="btn-soft mt-2 min-h-11 w-fit px-4 py-2 text-sm"
+                  className="btn-soft btn-icon-pill mt-2 min-h-11 w-fit px-4 py-2 text-sm"
                   aria-haspopup="dialog"
                 >
                   En savoir plus
-                  <ArrowRight size={15} aria-hidden="true" />
+                  <IconDot icon={ArrowRight} />
                 </button>
               </div>
             </Card>

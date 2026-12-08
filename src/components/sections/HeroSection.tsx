@@ -1,5 +1,6 @@
+import IconDot from "@/components/ui/IconDot";
 import Link from "next/link";
-import { Heart, ChevronDown } from "lucide-react";
+import { Heart, ChevronDown, Users } from "lucide-react";
 
 interface Props { content: Record<string, string> }
 
@@ -36,12 +37,13 @@ export default function HeroSection({ content }: Props) {
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <Link href="/faire-un-don" className="btn-light text-sm px-7 py-3.5">
-              <Heart size={15} className="fill-[#839678] text-[#839678]" />
+            <Link href="/faire-un-don" className="btn-light btn-icon-pill btn-icon-pill--heart text-sm px-7 py-3.5">
               Je fais un don
+              <IconDot icon={Heart} />
             </Link>
-            <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="btn-glass text-sm px-7 py-3.5">
+            <a href={content.google_form_url ?? "#"} target="_blank" rel="noopener noreferrer" className="btn-glass btn-icon-pill text-sm px-7 py-3.5">
               Je deviens bénévole 🙋‍♀️
+              <IconDot icon={Users} />
             </a>
           </div>
         </div>

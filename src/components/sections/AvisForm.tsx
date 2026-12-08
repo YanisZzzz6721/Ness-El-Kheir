@@ -1,5 +1,6 @@
 "use client";
 
+import IconDot from "@/components/ui/IconDot";
 import { useState } from "react";
 import { Send, CheckCircle2, Star } from "lucide-react";
 import { submitAvis } from "@/app/actions/avis";
@@ -92,8 +93,9 @@ export default function AvisForm() {
         <p role="alert" className="text-sm text-red-500 bg-red-50 px-4 py-3 rounded-[10px]">{feedback}</p>
       )}
 
-      <button type="submit" disabled={status === "loading"} className="btn-primary self-start inline-flex items-center gap-2 disabled:opacity-60">
-        <Send size={16} /> {status === "loading" ? "Envoi…" : "Envoyer mon avis"}
+      <button type="submit" disabled={status === "loading"} className="btn-primary btn-icon-pill self-start disabled:opacity-60">
+        {status === "loading" ? "Envoi…" : "Envoyer mon avis"}
+        <IconDot icon={Send} />
       </button>
       <p className="text-xs text-[#8a8a8a]">Votre avis sera relu avant publication. Seuls votre prénom et l’initiale de votre nom seront affichés.</p>
     </form>

@@ -1,5 +1,6 @@
+import IconDot from "@/components/ui/IconDot";
 import Link from "next/link";
-import { Heart, ArrowRight } from "lucide-react";
+import { Heart } from "lucide-react";
 
 interface Props { content: Record<string, string> }
 
@@ -27,10 +28,9 @@ export default function DonationSection({ content }: Props) {
             </Link>
           ))}
         </div>
-        <Link href="/faire-un-don" className="btn-primary px-9 py-4 text-base">
-          <Heart size={16} className="fill-white" />
+        <Link href="/faire-un-don" className="btn-primary btn-icon-pill btn-icon-pill--heart px-9 py-4 text-base">
           Je fais un don
-          <ArrowRight size={16} />
+          <IconDot icon={Heart} size={16} />
         </Link>
         <p className="text-white/30 text-xs">Association loi 1901 — Reçu fiscal sur demande</p>
       </div>

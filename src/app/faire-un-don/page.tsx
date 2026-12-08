@@ -1,3 +1,4 @@
+import IconDot from "@/components/ui/IconDot";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteContent } from "@/lib/supabase/queries";
@@ -136,10 +137,10 @@ export default async function FaireUnDonPage() {
                   href={paypalLink}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="btn-primary w-full justify-center py-4 text-base"
+                  className="btn-primary btn-icon-pill btn-icon-pill--heart w-full justify-center py-4 text-base"
                 >
-                  <Heart size={17} className="fill-white" />
                   Je fais un don libre 🙏
+                  <IconDot icon={Heart} size={16} />
                 </a>
               </>
             ) : (

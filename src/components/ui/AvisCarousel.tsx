@@ -148,7 +148,7 @@ export default function AvisCarousel({ avis }: { avis: Avis[] }) {
       <ul
         ref={trackRef}
         aria-live={playing ? "off" : "polite"}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 -mx-4 pt-6 -mt-6 pb-10 -mb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ scrollBehavior: reduced ? "auto" : undefined }}
       >
         {Array.from({ length: c }, (_, k) => {

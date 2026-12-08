@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart } from "lucide-react";
+import { HandHeart } from "lucide-react";
+import IconDot from "@/components/ui/IconDot";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -66,8 +67,8 @@ export default function Header() {
                   {link.label}
                 </a>
               ))}
-              <Link href="/faire-un-don" className="ml-3 btn-primary text-sm py-2 px-5">
-                <Heart size={14} className="fill-white" />
+              <Link href="/faire-un-don" className="ml-3 btn-primary btn-icon-pill btn-icon-pill--heart text-sm py-2 px-5">
+                <IconDot icon={HandHeart} size={14} />
                 Faire un don
               </Link>
             </div>
@@ -151,10 +152,10 @@ export default function Header() {
           <Link
             href="/faire-un-don"
             onClick={close}
-            className="btn-primary w-full justify-center py-3.5 text-base"
+            className="btn-primary btn-icon-pill btn-icon-pill--heart w-full justify-center py-3.5 text-base"
           >
-            <Heart size={16} className="fill-white" />
-            Faire un don 🙏
+            <IconDot icon={HandHeart} size={16} />
+            Faire un don
           </Link>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import IconDot from "@/components/ui/IconDot";
 import Link from "next/link";
-import { MessageSquarePlus } from "lucide-react";
+import { BookOpen, MessageSquarePlus } from "lucide-react";
 import { getAvisPublies } from "@/lib/supabase/queries";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -22,19 +22,14 @@ export default async function AvisSection() {
         </ScrollReveal>
 
         <ScrollReveal delay={2}>
-          <div className="flex flex-col items-center gap-3">
-            <Link href="/avis#laisser-un-avis" className="btn-outline btn-icon-pill text-sm">
+          <div className="mx-auto flex w-full max-w-xs flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
+            <Link href="/avis" className="btn-primary btn-icon-pill text-sm justify-start sm:justify-center">
+              <IconDot icon={BookOpen} />
+              Lire les avis
+            </Link>
+            <Link href="/avis#laisser-un-avis" className="btn-outline btn-icon-pill text-sm justify-start sm:justify-center">
               <IconDot icon={MessageSquarePlus} />
               Laisser un avis
-            </Link>
-            <Link
-              href="/avis"
-              className="group inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4"
-            >
-              Lire les avis
-              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-                →
-              </span>
             </Link>
           </div>
         </ScrollReveal>

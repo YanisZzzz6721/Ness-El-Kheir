@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { sanitizeText } from "@/lib/sanitize";
+import { getValidPaypalUrl, PAYPAL_URL_ERROR } from "@/lib/paypal";
 import {
   getAnnouncementImagePath,
   getValidAnnouncementImageUrl,
@@ -197,7 +198,7 @@ const ALLOWED_CONTENT_IDS = [
   "rejoindre_cta_texte", "rejoindre_bouton_texte", "google_form_url",
   "rejoindre_questions_texte", "rejoindre_contact_texte",
   "contact_titre", "contact_texte", "instagram_handle", "telephone", "email",
-  "don_titre", "don_texte", "footer_description",
+  "don_titre", "don_texte", "paypal_link", "footer_description",
 ];
 
 /** Enregistre un texte éditable du site.
@@ -212,7 +213,19 @@ export async function updateSiteContent(id: string, valeur: string) {
   if (!ALLOWED_CONTENT_IDS.includes(id)) {
     return { success: false, error: "Champ non autorisé." };
   }
-  const safeValeur = sanitizeText(valeur, 3000);
+  let safeValeur: string;
+  if (id === "paypal_link") {
+    // Vide autorisé (désactive le bouton de don) ; sinon https + domaine PayPal obligatoire
+    if (valeur.trim() === "") {
+      safeValeur = "";
+    } else {
+      const validUrl = getValidPaypalUrl(valeur);
+      if (!validUrl) return { success: false, error: PAYPAL_URL_ERROR };
+      safeValeur = validUrl;
+    }
+  } else {
+    safeValeur = sanitizeText(valeur, 3000);
+  }
   const supabase = await createAdminClient();
   const { error } = await supabase
     .from("site_content")
@@ -222,6 +235,7 @@ export async function updateSiteContent(id: string, valeur: string) {
     );
   if (error) return { success: false, error: error.message };
   revalidatePath("/");
+  revalidatePath("/faire-un-don");
   return { success: true };
 }
 

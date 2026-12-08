@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { updateSiteContent } from "@/app/actions/admin";
 import { Save, Check } from "lucide-react";
+import { getValidPaypalUrl, PAYPAL_URL_ERROR } from "@/lib/paypal";
 import { JOIN_CONTENT_DEFAULTS } from "@/content/join-content";
 
-interface Field { id: string; label: string; hint?: string; multiline?: boolean }
+interface Field { id: string; label: string; hint?: string; multiline?: boolean; url?: boolean }
 
 const SECTIONS: { title: string; emoji: string; fields: Field[] }[] = [
   {
@@ -59,6 +60,7 @@ const SECTIONS: { title: string; emoji: string; fields: Field[] }[] = [
     fields: [
       { id: "don_titre", label: "Titre section don" },
       { id: "don_texte", label: "Texte section don", multiline: true },
+      { id: "paypal_link", label: "Lien PayPal", hint: "https://www.paypal.com/… ou https://paypal.me/… (laisser vide pour masquer le bouton de don)", url: true },
     ],
   },
   {
@@ -87,6 +89,12 @@ export default function ContenuManager({ content: initial }: { content: Record<s
   const handleSave = async (id: string) => {
     setLoading(id);
     setErrors((previous) => ({ ...previous, [id]: "" }));
+
+    if (id === "paypal_link" && (values[id] ?? "").trim() !== "" && !getValidPaypalUrl(values[id])) {
+      setErrors((previous) => ({ ...previous, [id]: PAYPAL_URL_ERROR }));
+      setLoading(null);
+      return;
+    }
 
     try {
       const result = await updateSiteContent(id, values[id] ?? "");
@@ -135,7 +143,9 @@ export default function ContenuManager({ content: initial }: { content: Record<s
                   />
                 ) : (
                   <input
-                    type="text"
+                    type={field.url ? "url" : "text"}
+                    inputMode={field.url ? "url" : undefined}
+                    placeholder={field.url ? "https://paypal.me/votrenom" : undefined}
                     value={values[field.id] ?? ""}
                     onChange={e => setValues(p => ({ ...p, [field.id]: e.target.value }))}
                     className="form-input flex-1"

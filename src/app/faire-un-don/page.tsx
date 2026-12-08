@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getSiteContent } from "@/lib/supabase/queries";
+import { getValidPaypalUrl } from "@/lib/paypal";
 import { Heart, ArrowLeft, ShieldCheck, Users, HandHeart, Truck } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -7,8 +9,8 @@ export const metadata: Metadata = {
   description: "Soutenez Ness el Kheir et aidez-nous à continuer nos actions humanitaires en Île-de-France.",
 };
 
-// 🔧 À REMPLACER dès réception du lien PayPal
-const PAYPAL_LINK = "https://www.paypal.com/paypalme/AREMPLACER";
+// Le lien PayPal est modifiable depuis l'admin (site_content.paypal_link)
+export const dynamic = "force-dynamic";
 
 const IMPACTS = [
   { emoji: "🍱", amount: "10 €", description: "finance un repas chaud lors d'une maraude" },
@@ -24,7 +26,9 @@ const REASSURANCES = [
   { icon: <Truck size={18} />,       text: "+12 maraudes grâce à vos dons" },
 ];
 
-export default function FaireUnDonPage() {
+export default async function FaireUnDonPage() {
+  const content = await getSiteContent();
+  const paypalLink = getValidPaypalUrl(content.paypal_link);
   return (
     <div className="bg-[#F6F6F6]">
 
@@ -106,38 +110,49 @@ export default function FaireUnDonPage() {
               <p className="text-xs text-[#8a8a8a]">Vous serez redirigé vers PayPal, 100% sécurisé.</p>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              {["5 €", "10 €", "20 €", "30 €", "50 €", "100 €"].map((m) => (
+            {paypalLink ? (
+              <>
+                <div className="grid grid-cols-3 gap-3">
+                  {["5 €", "10 €", "20 €", "30 €", "50 €", "100 €"].map((m) => (
+                    <a
+                      key={m}
+                      href={paypalLink}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="flex items-center justify-center py-3 rounded-[10px] border-2 border-[#e8e8e8] text-[#4a4a4a] font-semibold text-sm hover:border-[#839678] hover:text-[#839678] hover:bg-[#f0f3ee] transition-all duration-200"
+                    >
+                      {m}
+                    </a>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="flex-1 h-px bg-[#e8e8e8]" />
+                  <span className="text-xs text-[#8a8a8a] font-medium">ou</span>
+                  <div className="flex-1 h-px bg-[#e8e8e8]" />
+                </div>
+
                 <a
-                  key={m}
-                  href={PAYPAL_LINK}
+                  href={paypalLink}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="flex items-center justify-center py-3 rounded-[10px] border-2 border-[#e8e8e8] text-[#4a4a4a] font-semibold text-sm hover:border-[#839678] hover:text-[#839678] hover:bg-[#f0f3ee] transition-all duration-200"
+                  className="btn-primary w-full justify-center py-4 text-base"
                 >
-                  {m}
+                  <Heart size={17} className="fill-white" />
+                  Je fais un don libre 🙏
                 </a>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="flex-1 h-px bg-[#e8e8e8]" />
-              <span className="text-xs text-[#8a8a8a] font-medium">ou</span>
-              <div className="flex-1 h-px bg-[#e8e8e8]" />
-            </div>
-
-            <a
-              href={PAYPAL_LINK}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="btn-primary w-full justify-center py-4 text-base"
-            >
-              <Heart size={17} className="fill-white" />
-              Je fais un don libre 🙏
-            </a>
+              </>
+            ) : (
+              <p
+                role="status"
+                className="text-center text-sm text-[#4a4a4a] bg-[#f0f3ee] rounded-[10px] p-4 leading-relaxed"
+              >
+                Les dons en ligne seront bientôt disponibles. Merci pour votre soutien !
+              </p>
+            )}
 
             <p className="text-center text-xs text-[#8a8a8a] leading-relaxed">
-              Redirection vers PayPal sécurisé.<br />
+              {paypalLink && <>Redirection vers PayPal sécurisé.<br /></>}
               Reçu fiscal disponible sur demande.
             </p>
 
